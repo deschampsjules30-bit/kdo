@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Un Cadeau pour Toi 🏔️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --stone: #c8b99a;
+      --bark: #6b4f3a;
+      --pine: #2d5016;
+      --sky: #7ab5d4;
+      --snow: #f5f0ea;
+      --night: #0d1b2a;
+      --ember: #e8622a;
+      --gold: #d4a843;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--night);
+      color: var(--snow);
+      font-family: 'Lato', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ─────────────────────────────────────── */
+    .hero {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem 1.5rem;
+      position: relative;
+      background:
+        radial-gradient(ellipse at 50% 110%, rgba(232,98,42,0.25) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 20%, rgba(122,181,212,0.15) 0%, transparent 50%),
+        var(--night);
+      overflow: hidden;
+    }
+
+    .stars {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .star {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle var(--dur, 3s) ease-in-out infinite var(--delay, 0s);
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; transform: scale(1); }
+      50%       { opacity: 1;   transform: scale(1.4); }
+    }
+
+    .mountain-silhouette {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 35%;
+    }
+
+    .hero-content { position: relative; z-index: 2; }
+
+    .hero-label {
+      font-family: 'Lato', sans-serif;
+      font-weight: 300;
+      letter-spacing: 0.4em;
+      font-size: 0.7rem;
+      color: var(--stone);
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+      animation: fadeUp 1.2s ease forwards;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 9vw, 4rem);
+      line-height: 1.15;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 1.2s 0.2s ease both;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-sub {
+      font-weight: 300;
+      font-size: 1rem;
+      color: var(--stone);
+      max-width: 320px;
+      line-height: 1.7;
+      margin: 0 auto 2.5rem;
+      animation: fadeUp 1.2s 0.4s ease both;
+    }
+
+    .scroll-cta {
+      animation: fadeUp 1.2s 0.7s ease both;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--stone);
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+    }
+
+    .scroll-arrow {
+      width: 24px;
+      height: 24px;
+      border-right: 2px solid var(--stone);
+      border-bottom: 2px solid var(--stone);
+      transform: rotate(45deg);
+      animation: bounce 1.6s ease-in-out infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: rotate(45deg) translateY(0); }
+      50%       { transform: rotate(45deg) translateY(6px); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── ÉTAPES ────────────────────────────────────── */
+    .steps { position: relative; }
+
+    .step {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 4rem 1.8rem 3rem;
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(50px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .step.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* fonds par étape */
+    .step-1 { background: linear-gradient(160deg, #1a2a1a 0%, #0d1b0d 100%); }
+    .step-2 { background: linear-gradient(160deg, #1a2535 0%, #0d1b2a 100%); }
+    .step-3 { background: linear-gradient(160deg, #2a1f12 0%, #1a1208 100%); }
+    .step-4 { background: linear-gradient(160deg, #0a0f1a 0%, #050812 100%); }
+    .step-5 { background: linear-gradient(160deg, #1f1a0a 0%, #120f05 100%); }
+    .step-6 { background: linear-gradient(160deg, #1a0d0d 0%, #0f0808 100%); }
+
+    .step-number {
+      font-size: 5rem;
+      font-weight: 700;
+      color: rgba(255,255,255,0.04);
+      position: absolute;
+      top: 1rem;
+      right: 1.5rem;
+      line-height: 1;
+      font-family: 'Playfair Display', serif;
+      pointer-events: none;
+    }
+
+    .step-icon {
+      font-size: 3.5rem;
+      margin-bottom: 1.5rem;
+      display: block;
+      filter: drop-shadow(0 0 20px currentColor);
+    }
+
+    .step-tag {
+      font-size: 0.65rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 0.7rem;
+      opacity: 0.6;
+    }
+
+    .step-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.9rem, 7vw, 2.8rem);
+      line-height: 1.2;
+      margin-bottom: 1.2rem;
+    }
+
+    .step-body {
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: rgba(245,240,234,0.75);
+      max-width: 380px;
+    }
+
+    .step-body strong { color: var(--snow); font-weight: 700; }
+
+    .step-detail {
+      margin-top: 1.5rem;
+      padding: 1rem 1.2rem;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      line-height: 1.7;
+      color: rgba(245,240,234,0.65);
+      border-left: 3px solid currentColor;
+    }
+
+    /* couleurs accent par étape */
+    .step-1 .step-tag, .step-1 .step-detail { color: var(--pine); border-color: #4a8c20; }
+    .step-1 .step-detail { background: rgba(74,140,32,0.08); }
+
+    .step-2 .step-tag, .step-2 .step-detail { color: var(--sky); border-color: var(--sky); }
+    .step-2 .step-detail { background: rgba(122,181,212,0.08); }
+
+    .step-3 .step-tag, .step-3 .step-detail { color: var(--stone); border-color: var(--stone); }
+    .step-3 .step-detail { background: rgba(200,185,154,0.08); }
+
+    .step-4 .step-tag, .step-4 .step-detail { color: #a090d8; border-color: #a090d8; }
+    .step-4 .step-detail { background: rgba(160,144,216,0.08); }
+
+    .step-5 .step-tag, .step-5 .step-detail { color: var(--gold); border-color: var(--gold); }
+    .step-5 .step-detail { background: rgba(212,168,67,0.08); }
+
+    .step-6 .step-tag, .step-6 .step-detail { color: var(--ember); border-color: var(--ember); }
+    .step-6 .step-detail { background: rgba(232,98,42,0.08); }
+
+    /* ── DÉCORATION SVG inline ─────────────────────── */
+    .deco {
+      position: absolute;
+      opacity: 0.06;
+      pointer-events: none;
+    }
+
+    /* ── FIN ───────────────────────────────────────── */
+    .final {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 3rem 1.8rem;
+      background:
+        radial-gradient(ellipse at 50% 30%, rgba(212,168,67,0.2) 0%, transparent 60%),
+        radial-gradient(ellipse at 20% 80%, rgba(232,98,42,0.15) 0%, transparent 50%),
+        var(--night);
+      position: relative;
+      opacity: 0;
+      transition: opacity 1s ease 0.2s;
+    }
+
+    .final.visible { opacity: 1; }
+
+    .final-heart {
+      font-size: 3rem;
+      margin-bottom: 1.5rem;
+      display: block;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50%       { transform: scale(1.12); }
+    }
+
+    .final-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 7vw, 2.8rem);
+      line-height: 1.25;
+      margin-bottom: 1rem;
+    }
+
+    .final-sub {
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: var(--stone);
+      max-width: 340px;
+    }
+
+    .signature {
+      margin-top: 3rem;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: var(--gold);
+      font-size: 1.1rem;
+    }
+
+    /* ── BARRE DE PROGRESSION ──────────────────────── */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--pine), var(--sky), var(--gold), var(--ember));
+      width: 0%;
+      z-index: 100;
+      transition: width 0.1s linear;
+    }
+
+    /* ── TIMELINE DOT INDICATOR ────────────────────── */
+    .dots {
+      position: fixed;
+      right: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      z-index: 99;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.2);
+      transition: background 0.3s, transform 0.3s;
+    }
+
+    .dot.active {
+      background: var(--gold);
+      transform: scale(1.5);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="progress-bar" id="progress"></div>
+
+  <nav class="dots" id="dots"></nav>
+
+  <!-- ── HERO ───────────────────────────────── -->
+  <section class="hero" id="section-0">
+    <div class="stars" id="stars"></div>
+
+    <svg class="mountain-silhouette" viewBox="0 0 390 200" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="0,200 0,120 60,80 100,100 160,40 220,70 280,30 340,60 390,80 390,200" fill="#0a130a" opacity="0.8"/>
+      <polygon points="0,200 0,140 80,110 140,130 200,90 260,115 320,95 390,120 390,200" fill="#060d06" opacity="0.9"/>
+      <!-- neige -->
+      <polygon points="155,42 160,40 165,44 163,50 157,50" fill="rgba(245,240,234,0.15)"/>
+      <polygon points="276,31 280,30 284,34 282,39 278,39" fill="rgba(245,240,234,0.12)"/>
+    </svg>
+
+    <div class="hero-content">
+      <p class="hero-label">Pour tes ??? ans</p>
+      <h1 class="hero-title">Une nuit<br><em>en montagne</em></h1>
+      <p class="hero-sub">Fais défiler pour découvrir…</p>
+      <div class="scroll-cta">
+        <div class="scroll-arrow"></div>
+        <span>Découvrir</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── ÉTAPES ─────────────────────────────── -->
+  <section class="steps">
+
+    <!-- 1. DÉPART -->
+    <div class="step step-1" id="section-1">
+      <span class="step-number">01</span>
+      <span class="step-icon">🚗</span>
+      <p class="step-tag">Étape 1 · Le départ</p>
+      <h2 class="step-title">On prend<br>la route</h2>
+      <p class="step-body">Direction le <strong>Mercantour</strong>. Sacs légers, musique, fenêtres ouvertes.</p>
+      <div class="step-detail">🗺️ 680 km² de nature sauvage aux portes de la Côte d'Azur.</div>
+    </div>
+
+    <!-- 2. ROUTE -->
+    <div class="step step-2" id="section-2">
+      <span class="step-number">02</span>
+      <span class="step-icon">🏔️</span>
+      <p class="step-tag">Étape 2 · La montée</p>
+      <h2 class="step-title">Les Alpes<br>s'ouvrent</h2>
+      <p class="step-body">Les lacets grimpent, les villages aussi. On est <strong>ailleurs</strong>, déjà.</p>
+      <div class="step-detail">🦅 Peut-être un gypaète barbu planant sur les crêtes.</div>
+    </div>
+
+    <!-- 3. RANDO -->
+    <div class="step step-3" id="section-3">
+      <span class="step-number">03</span>
+      <span class="step-icon">🥾</span>
+      <p class="step-tag">Étape 3 · La randonnée</p>
+      <h2 class="step-title">Un pied<br>devant l'autre</h2>
+      <p class="step-body">Le sentier monte. Les pierres, le souffle, et le panorama qui récompense tout.</p>
+      <div class="step-detail">🌿 Gentianes, edelweiss, bouquetins — la montagne à l'état pur.</div>
+    </div>
+
+    <!-- 4. BIVOUAC -->
+    <div class="step step-4" id="section-4">
+      <span class="step-number">04</span>
+      <span class="step-icon">⛺</span>
+      <p class="step-tag">Étape 4 · Le bivouac</p>
+      <h2 class="step-title">Dormir<br>sous les étoiles</h2>
+      <p class="step-body">La tente au bord d'un lac. Le silence. Et un ciel comme on n'en voit nulle part ailleurs.</p>
+      <div class="step-detail">✨ La Voie Lactée à l'œil nu — pollution lumineuse zéro.</div>
+    </div>
+
+    <!-- 5. REPAS -->
+    <div class="step step-5" id="section-5">
+      <span class="step-number">05</span>
+      <span class="step-icon">🍲</span>
+      <p class="step-tag">Étape 5 · Le festin</p>
+      <h2 class="step-title">Le meilleur<br>repas du monde</h2>
+      <p class="step-body">Un lyophilisé au réchaud, à 2 300 m. <strong>Jamais rien eu si bon goût.</strong></p>
+      <div class="step-detail">☕ Le matin : café chaud, vue sur les cimes. C'est tout.</div>
+    </div>
+
+    <!-- 6. RETOUR -->
+    <div class="step step-6" id="section-6">
+      <span class="step-number">06</span>
+      <span class="step-icon">🌅</span>
+      <p class="step-tag">Étape 6 · Le retour</p>
+      <h2 class="step-title">On redescend<br>différentes</h2>
+      <p class="step-body">On plie la tente, on jette un dernier regard. Ce qu'on laisse ici, c'est du stress.</p>
+      <div class="step-detail">🏡 Des jambes fatiguées. Des souvenirs pour longtemps.</div>
+    </div>
+
+  </section>
+
+  <!-- ── FIN ────────────────────────────────── -->
+  <section class="final" id="section-7">
+    <span class="final-heart">💛</span>
+    <h2 class="final-title">Joyeux<br><em style="font-family:'Playfair Display',serif; color:var(--gold)">??? ans</em><br>Maman</h2>
+    <p class="final-sub">Du temps ensemble, de l'air pur, et des étoiles.</p>
+    <p class="signature">Avec tout mon amour ✦</p>
+  </section>
+
+  <script>
+    // ── Étoiles ────────────────────────────────────
+    const starsEl = document.getElementById('stars');
+    for (let i = 0; i < 80; i++) {
+      const s = document.createElement('div');
+      s.className = 'star';
+      const size = Math.random() * 2.5 + 0.5;
+      s.style.cssText = `
+        width:${size}px; height:${size}px;
+        top:${Math.random()*70}%;
+        left:${Math.random()*100}%;
+        --dur:${2+Math.random()*4}s;
+        --delay:${Math.random()*4}s;
+      `;
+      starsEl.appendChild(s);
+    }
+
+    // ── Dots nav ───────────────────────────────────
+    const sections = document.querySelectorAll('[id^="section-"]');
+    const dotsNav  = document.getElementById('dots');
+
+    sections.forEach((_, i) => {
+      const d = document.createElement('div');
+      d.className = 'dot' + (i === 0 ? ' active' : '');
+      d.addEventListener('click', () => sections[i].scrollIntoView({ behavior: 'smooth' }));
+      dotsNav.appendChild(d);
+    });
+
+    const dotEls = dotsNav.querySelectorAll('.dot');
+
+    // ── Scroll observer ────────────────────────────
+    const steps  = document.querySelectorAll('.step, .final');
+
+    const revealObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) e.target.classList.add('visible');
+      });
+    }, { threshold: 0.15 });
+
+    steps.forEach(s => revealObs.observe(s));
+
+    // ── Progress + dots actifs ─────────────────────
+    const progressEl = document.getElementById('progress');
+
+    const sectionObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          const idx = [...sections].indexOf(e.target);
+          dotEls.forEach((d, i) => d.classList.toggle('active', i === idx));
+        }
+      });
+    }, { threshold: 0.5 });
+
+    sections.forEach(s => sectionObs.observe(s));
+
+    window.addEventListener('scroll', () => {
+      const pct = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
+      progressEl.style.width = pct + '%';
+    });
+  </script>
+
+</body>
+</html>
